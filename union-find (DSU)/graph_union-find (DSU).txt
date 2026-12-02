@@ -1,0 +1,15 @@
+### 并查集
+需要完成合并(两元素)和查询(两元素在不在同一集合)操作的集合  
+1.初始每个节点的父亲是自己  
+2.合并时若两个节点所在根不同，则把一个节点的根的父亲设为另一节点的根  
+3.查询两节点在不在同一集合，判根是否相等  
+#### 路径压缩
+将路径上的点的父亲设为根：`return fa[x]=getfa(fa[x])`  
+code:
+```cpp
+int getfa(int x){return(fa[x]==x)?x:(fa[x]=getfa(fa[x]));}
+void merge(int x,int y){
+	int a=getfa(x),b=getfa(y);
+	if(a!=b)fa[a]=b;
+}
+bool query(int x,int y){return getfa(x)==getfa(y);}
